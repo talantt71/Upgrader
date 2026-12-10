@@ -12,7 +12,7 @@ const RAW: [string, string, Rarity, number][] = [
 ];
 // Картинки лежат в public/skins/, имя файла: оружие-название строчными через дефис
 const slug = (w: string, n: string) => `${w} ${n}`.toLowerCase().replace("★", "").trim().replace(/\s+/g, "-");
-export const SKINS: Skin[] = RAW.map(([weapon, name, rarity, p], id) => ({ id, weapon, name, rarity, price: Math.round(p * 100), image: `/skins/${slug(weapon, name)}.png` }));
+export const SKINS: Skin[] = RAW.map(([weapon, name, rarity, p], id) => ({ id, weapon, name, rarity, price: Math.round(p * 100), image: `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/skins/${slug(weapon, name)}.png` }));
 const RAW_CASES: [string, [number, number][]][] = [
   ["Стартовый", [[0,30],[1,25],[2,20],[3,15],[4,7],[5,3]]],
   ["Классика", [[4,30],[5,25],[6,20],[7,13],[8,8],[9,4]]],
